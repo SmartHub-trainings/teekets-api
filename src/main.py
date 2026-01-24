@@ -1,13 +1,16 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from dotenv import load_dotenv
 import os
 
-from src.routes import authentication_routes,events_routes
 
+from src.routes import authentication_routes,events_routes
+from src import models
 
 
 load_dotenv()
 VERSION = os.getenv("APP_VERSION")
+
 
 app = FastAPI(version=VERSION)
 
