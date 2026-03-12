@@ -4,11 +4,12 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from passlib.context import CryptContext
+from src.schemae.users_schema import UserLogin
 from src.models import User
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-def login_service(payload,db:Session):
+def login_service(payload:UserLogin,db:Session):
     user=payload.dict()
 
     try:
