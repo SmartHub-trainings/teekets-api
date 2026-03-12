@@ -22,7 +22,7 @@ class UserCreate(UserBase):
     role: Optional[UserRole] = UserRole.ORGANIZER
     
     @model_validator(mode="after")
-    def validate_role(self):
+    def validate_password(self):
         password = self.password
         confirm_password=self.confirm_password
         if password !=confirm_password:
