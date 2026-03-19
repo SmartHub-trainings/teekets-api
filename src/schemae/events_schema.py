@@ -6,6 +6,3 @@ class EventCreate(BaseModel):
     date:str
     location:str
     image_url:str
-    owner_id:int
-    
-    

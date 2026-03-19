@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 import os
 
 
-from src.routes import authentication_routes,events_routes
+from src.routes import authentication_routes,events_routes,ai_assistant_routes
 from src import models
 
 
@@ -22,6 +22,7 @@ def read_root():
     
 app.include_router(events_routes.event_router, prefix="/events")
 app.include_router(authentication_routes.auth_router, prefix="/auth")
+app.include_router(ai_assistant_routes.ai_router, prefix="/ai")
     
     
     
